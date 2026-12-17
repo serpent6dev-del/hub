@@ -195,7 +195,7 @@
       )
     );
 
-  // battles per day: one line for each game, with the values of a day under the pointer
+  // games played per day: one line for each game, with the values of a day under the pointer
   function chart(series) {
     const W = 720,
       H = 220,
@@ -209,7 +209,7 @@
       max = Math.ceil(top / step) * step,
       x = i => L + ((W - L - R) * i) / (n - 1),
       y = v => T + (H - T - B) * (1 - v / max);
-    const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Alustatud lahinguid päevas' });
+    const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Alustatud mängukordi päevas' });
     for (let v = 0; v <= max; v += step) {
       const label = svg('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' });
       label.textContent = num(v);
@@ -259,6 +259,8 @@
   // ---------------------------------------------------------------- the pages
   const today = () => S.data.now.slice(0, 10);
   const project = id => S.data.projects.find(p => p.id === id) || { id, name: M.GAMES[id] };
+  // the full name after the tag of a game. A game without a short name has only its tag
+  const longName = p => (p.name && p.name !== M.GAMES[p.id] ? ` ${p.name}` : '');
   function overview() {
     const D = S.data,
       open = M.bugs(D),
@@ -298,16 +300,17 @@
       return el(
         'section',
         { class: 'card' },
-        el('h2', {}, gameTag(id), ` ${p.name}`),
+        el('h2', {}, gameTag(id), longName(p)),
         el('p', { class: 'dim' }, p.state || '', p.version ? ` Versioon ${p.version}.` : ''),
         el(
           'div',
           { class: 'tiles' },
           tile(t.players, 'mängijat'),
-          tile(t.battles, 'lahingut'),
+          tile(t.battles, 'mängukorda'),
           tile(t.hours, 'mängutundi'),
-          tile(r ? r.windows : '–', 'Windowsi faili laaditud'),
-          tile(r ? r.android : '–', 'Androidi faili laaditud'),
+          // files: false is a game that is only a web page
+          p.files === false ? null : tile(r ? r.windows : '–', 'Windowsi faili laaditud'),
+          p.files === false ? null : tile(r ? r.android : '–', 'Androidi faili laaditud'),
           tile(bugs, 'avatud viga')
         ),
         p.next?.length
@@ -337,7 +340,7 @@
       el(
         'section',
         { class: 'card' },
-        el('h2', {}, 'Alustatud lahinguid päevas'),
+        el('h2', {}, 'Alustatud mängukordi päevas'),
         el('p', { class: 'dim' }, 'Viimased 30 päeva. Loeb ainult mängijaid, kes vastasid mängus Jah.'),
         chart(series),
         el(
@@ -554,7 +557,7 @@
         el('h2', {}, gameTag(g), ' Kuud'),
         list.length
           ? table(
-              ['Kuu', 'Mängijaid', 'Uusi', 'Paigaldusi', 'Lahinguid', 'Tunde'],
+              ['Kuu', 'Mängijaid', 'Uusi', 'Paigaldusi', 'Mängukordi', 'Tunde'],
               D.months.filter(x => x[1] === g).map(x => [x[0], x[2], x[3], x[4], x[5], Math.round(x[9] / 6) / 10])
             )
           : empty('Andmeid veel ei ole.')
@@ -667,7 +670,7 @@
       return el(
         'section',
         { class: 'card' },
-        el('h2', {}, gameTag(id), ` ${p.name}`),
+        el('h2', {}, gameTag(id), longName(p)),
         el('p', { class: 'dim' }, p.version ? `Veebis ja automaatses uuenduses on versioon ${p.version}.` : ''),
         r
           ? table(
@@ -679,7 +682,7 @@
                 x.android
               ])
             )
-          : empty('GitHubi andmeid ei saanud.')
+          : empty(p.files === false ? 'Allalaaditavaid faile ei ole. Veebileht uueneb ise.' : 'GitHubi andmeid ei saanud.')
       );
     });
   }
