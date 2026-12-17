@@ -10,6 +10,7 @@
   --vs: #3987e5;
   --wsz: #c98500;
   --rs: #199e70;
+  --kr: #7e478a;
   --good: #7fb069;
   --warn: #e0b84c;
   --bad: #f0755b;
@@ -304,6 +305,9 @@ main > .btn {
 .game.rs::before {
   background: var(--rs);
 }
+.game.kr::before {
+  background: var(--kr);
+}
 .chip {
   padding: 1px 9px;
   border: 1px solid var(--line);
@@ -478,6 +482,9 @@ td:first-child {
 .line.rs {
   stroke: var(--rs);
 }
+.line.kr {
+  stroke: var(--kr);
+}
 .dot {
   stroke: var(--card);
   stroke-width: 2;
@@ -490,6 +497,9 @@ td:first-child {
 }
 .dot.rs {
   fill: var(--rs);
+}
+.dot.kr {
+  fill: var(--kr);
 }
 .cross {
   stroke: var(--soft);
