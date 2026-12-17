@@ -1,0 +1,18 @@
+{
+  "name": "Serpent6DEV",
+  "short_name": "Serpent6DEV",
+  "lang": "et",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f120c",
+  "theme_color": "#0f120c",
+  "icons": [
+    {
+      "src": "emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

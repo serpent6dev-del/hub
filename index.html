@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f120c">
+<meta name="hub-api" content="https://script.google.com/macros/s/AKfycbxH54RervLMGeGIwHa9Jw0lzpweIzuDgK1d-l5Wd1uEiLXVwsvWR4iZR8gIfbsuBAaz/exec">
+<title>Serpent6DEV</title>
+<link rel="icon" href="emblem.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<form id="door" hidden>
+  <img src="emblem.svg" alt="" width="132" height="132">
+  <h1 id="door-title">Serpent6DEV</h1>
+  <input type="text" name="username" value="Serpent6DEV" autocomplete="username" hidden>
+  <label>Parool<input type="password" id="pw" required autocomplete="current-password"></label>
+  <label id="pw2-row" hidden>Parool uuesti<input type="password" id="pw2" autocomplete="new-password"></label>
+  <p id="door-hint" class="dim"></p>
+  <label class="check"><input type="checkbox" id="long" checked>Jää selles seadmes sisselogituks 30 päevaks</label>
+  <button type="submit" class="btn main" id="door-go">Sisene</button>
+  <p id="door-say" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header>
+    <img src="emblem.svg" alt="" width="38" height="38">
+    <strong>Serpent6DEV</strong>
+    <nav id="nav" aria-label="Lehed"></nav>
+    <span class="end"><button type="button" class="btn small" id="reload">Uuenda</button><button type="button" class="btn small" id="out">Logi välja</button></span>
+  </header>
+  <div class="head"><h1 id="title">Ülevaade</h1><span id="when" class="dim"></span></div>
+  <main id="main"></main>
+</div>
+<div id="say" role="status"></div>
+<noscript>Juhtimiskeskus vajab JavaScripti.</noscript>
+<script src="model.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
