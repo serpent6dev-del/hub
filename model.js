@@ -6,7 +6,7 @@
      missions  [month, mission, players, started, won, lost, left, minutes] */
 (root => {
   // the short names. The page shows a game when hub/projects.json has it
-  const GAMES = { vs: 'EVS', wsz: 'WSZ', rs: 'RS', kr: 'Kommirünnak', tr: 'Tartu rahu' };
+  const GAMES = { vs: 'EVS', wsz: 'WSZ', rs: 'RS', kr: 'Kommirünnak', tr: 'Tartu rahu', tvr: 'Tank vs Romans' };
   const KIND = {
     error: 'viga',
     promise: 'viga',
@@ -25,13 +25,13 @@
     hard: 'Mäng on liiga raske',
     easy: 'Mäng on liiga kerge',
     other: 'Midagi muud',
-    // only Kommirünnak and Tartu rahu
+    // only the games without units: Kommirünnak, Tartu rahu, and the second one also Tank vs Romans
     task: 'Ülesanne või vastus on vale',
     control: 'Juhtimine ei tööta'
   };
   const OPEN = ['tagasi', 'uus', 'töös'];
   const PRIO = ['kõrge', 'tavaline', 'madal'];
-  const gameOf = mission => /^(vs|rs|kr|tr)/.exec(mission)?.[0] || 'wsz';
+  const gameOf = mission => /^(vs|rs|kr|tvr|tr)/.exec(mission)?.[0] || 'wsz';
   const sum = (rows, i) => rows.reduce((a, x) => a + (Number(x[i]) || 0), 0);
 
   function totals(data, game) {
