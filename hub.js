@@ -387,6 +387,7 @@
                   'span',
                   { class: 'grow' },
                   el('b', {}, M.bugTitle(b)),
+                  M.said(b) ? el('small', {}, `„${M.said(b)}“`) : null,
                   el('small', {}, [M.KIND[b.kind], b.at, b.m && `missioon ${b.m}`, b.e].filter(Boolean).join(' · '))
                 ),
                 el('span', { class: 'right' }, el('b', {}, `${num(b.n)} ×`), el('small', {}, dayText(b.last)))
@@ -453,6 +454,7 @@
         { class: 'card' },
         el('h2', {}, gameTag(b.g), ` ${M.bugTitle(b)}`),
         facts([
+          ['Mängija kirjutas', M.said(b)],
           ['Koht koodis', b.at],
           ['Kordi', num(b.n)],
           ['Esimene', here(b.first)],
@@ -488,6 +490,7 @@
                 ['Seade', r.dev ? `${r.dev.browser}, ${r.dev.os}, ${r.dev.w} × ${r.dev.h}, ${r.dev.cores} tuuma` : ''],
                 ['Väljaanne', `${r.e}, ${r.l}, ${r.b}`],
                 ['Mängu olek', A ? `${A.state} ${A.mission}` : ''],
+                ['Heli', A?.sound ? `${A.sound.on ? 'sees' : 'mängus välja lülitatud'}, seade: ${A.sound.state}` : ''],
                 ['Lahingu aeg', A?.battle ? `${A.battle.time} s, üksusi ${A.battle.units?.join(' : ')}` : ''],
                 ['Kaadreid sekundis', A?.fps],
                 ['Lahingu koopia', r.files.includes('save') ? 'olemas' : '']

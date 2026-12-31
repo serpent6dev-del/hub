@@ -27,7 +27,8 @@
     other: 'Midagi muud',
     // only the games without units: Kommirünnak, Tartu rahu, and the second one also Tank vs Romans
     task: 'Ülesanne või vastus on vale',
-    control: 'Juhtimine ei tööta'
+    control: 'Juhtimine ei tööta',
+    sound: 'Heli ei kosta' // only Tank vs Romans
   };
   const OPEN = ['tagasi', 'uus', 'töös'];
   const PRIO = ['kõrge', 'tavaline', 'madal'];
@@ -85,6 +86,8 @@
     if (b.kind === 'crash') return 'Mäng lõppes lahingu ajal ootamatult';
     return `${b.name}: ${b.msg}`;
   }
+  // what the player wrote in a report by hand: "control: tvr01: the text". It is a text of a stranger, so it never goes into order()
+  const said = b => (b.kind === 'player' ? /^[a-z]+: [^:]*: ([\s\S]*)$/.exec(String(b.msg))?.[1] || '' : '');
   // the releases of GitHub: the newest one and the downloads of the Windows and Android files
   function releases(list) {
     const all = (Array.isArray(list) ? list : []).map(r => {
@@ -96,7 +99,7 @@
   // what the maker can paste into Claude Code
   const order = b => `Paranda viga ${b.k} (${GAMES[b.g] || b.g}): ${bugTitle(b)}. Koht: ${b.at || 'teadmata'}. Loe teade käsuga: node tools/hub.js bug ${b.k}`;
 
-  const M = { GAMES, KIND, WHY, OPEN, PRIO, gameOf, totals, daily, missions, bugs, tasks, bugTitle, releases, order };
+  const M = { GAMES, KIND, WHY, OPEN, PRIO, gameOf, totals, daily, missions, bugs, tasks, bugTitle, said, releases, order };
   if (typeof module !== 'undefined') module.exports = M;
   else root.HubModel = M;
 })(typeof window === 'undefined' ? globalThis : window);
